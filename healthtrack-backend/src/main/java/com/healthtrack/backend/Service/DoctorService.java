@@ -36,38 +36,29 @@ public class DoctorService {
 	}
 
 	@Transactional
-public ResponseEntity<ResponseStructure<Doctor>> registerDoctor(DoctorRequest request) {
-    if (request.email() == null || request.email().isBlank()) {
-        throw new IllegalArgumentException("Email is required for doctor registration");
-    }
+	public ResponseEntity<ResponseStructure<Doctor>> registerDoctor(DoctorRequest request) {
+		
+		 if(doctordao.findDoctorByEmail(request.email()).isPresent())
+			 throw new DataIntegrityViolationException("email already exist ");
+		 
+		UserInfo userInfo = new UserInfo();
+		userInfo.setEmail(request.email());
+		userInfo.setPassword(passwordEncoder.encode(request.password()));
+		userInfo.setRole("ROLE_DOCTOR");
 
-    
-    if (userRepository.findByEmail(request.email()).isPresent()) {
-        throw new DataIntegrityViolationException("Email already exists");
-    }
+		UserInfo savedUserInfo = userRepository.save(userInfo);
 
-    
-    UserInfo userInfo = new UserInfo();
-    userInfo.setEmail(request.email());
-    userInfo.setPassword(passwordEncoder.encode(request.password()));
-    userInfo.setRole("ROLE_DOCTOR");
-    UserInfo savedUserInfo = userRepository.save(userInfo);
+		Doctor doctor = new Doctor();
+		doctor.setName(request.name());
+		doctor.setSpecialization(request.specialization());
+		doctor.setEmail(request.email());
+		doctor.setSchedule(request.schedule());
+		doctor.setUserinfo(savedUserInfo);
 
-    
-    Doctor doctor = new Doctor();
-    doctor.setName(request.name());
-    doctor.setSpecialization(request.specialization());
-    doctor.setEmail(request.email());
-    doctor.setSchedule(request.schedule());
-    doctor.setUserinfo(savedUserInfo); 
+		Doctor savedDoctor = doctordao.registerDoctor(doctor);
 
-    Doctor savedDoctor = doctordao.registerDoctor(doctor);
-
-    return buildResponse(HttpStatus.CREATED,
-            "Doctor registered successfully: " + savedDoctor.getName(),
-            savedDoctor);
-}
-
+		return buildResponse(HttpStatus.CREATED, "Registered successfully", savedDoctor);
+	}
 
 	public ResponseEntity<ResponseStructure<Doctor>> findDoctorById(Integer doctorId) {
 		Doctor doctor = doctordao.findDoctorById(doctorId)

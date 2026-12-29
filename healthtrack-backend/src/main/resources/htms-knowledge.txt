@@ -1,0 +1,33 @@
+PROJECT NAME:
+HTMS - Health Track Management System
+
+PROJECT DESCRIPTION:
+HTMS is a full-stack healthcare management application.
+
+TECHNOLOGIES:
+Java 21
+Spring Boot
+React.js
+PostgreSQL
+Hibernate/JPA
+Spring Security JWT
+
+USER ROLES:
+Admin
+Doctor
+Patient
+
+VERIFIED FEATURES:
+- Role-based dashboards
+- JWT authentication
+- Appointment scheduling
+- Digital prescriptions
+- Billing management
+- User management
+
+LIMITATIONS:
+- Do not claim inventory management exists.
+- Do not claim supply chain management exists.
+- Do not provide medical diagnoses.
+- Do not recommend medical treatments.
+- Do not invent application features.

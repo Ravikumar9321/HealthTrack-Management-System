@@ -3,6 +3,7 @@ import React, { useState, useContext } from "react";
 import api from "../api/api"; 
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import AiChatbot from "../Components/AiChatbot";
 
 export default function Login() {
   const { login } = useContext(AuthContext);
@@ -12,6 +13,8 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+    const [showChatbot, setShowChatbot] = useState(false);
+  
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -72,6 +75,33 @@ export default function Login() {
             Register
           </button>
         </p>
+      </div>
+      <div style={styles.chatbotWrapper}>
+        {showChatbot && (
+          <div
+            style={styles.chatbotPopup}
+            role="dialog"
+            aria-label=" AI Assistant"
+          >
+            <AiChatbot />
+          </div>
+        )}
+
+        <button
+          type="button"
+          style={styles.chatbotButton}
+          onClick={() =>
+            setShowChatbot((prev) => !prev)
+          }
+          aria-expanded={showChatbot}
+          aria-label={
+            showChatbot
+              ? "Close AI Assistant"
+              : "Open AI Assistant"
+          }
+        >
+          {showChatbot ? "✕" : "🤖 AI Assistant"}
+        </button>
       </div>
     </div>
   );
@@ -154,4 +184,36 @@ const styles = {
     color: "#e74c3c",
     fontWeight: "600",
   },
+   chatbotWrapper: {
+    position: "fixed",
+    bottom: "20px",
+    right: "20px",
+    zIndex: 9999,
+  },
+
+  chatbotPopup: {
+    position: "absolute",
+    bottom: "70px",
+    right: 0,
+    width: "380px",
+    height: "480px",
+    maxWidth: "calc(100vw - 40px)",
+    maxHeight: "calc(100dvh - 110px)",
+    background: "#ffffff",
+    borderRadius: "12px",
+    boxShadow: "0 8px 25px rgba(0,0,0,0.25)",
+    overflow: "hidden",
+  },
+
+  chatbotButton: {
+    padding: "14px 20px",
+    borderRadius: "30px",
+    background: "#185a9d",
+    color: "#ffffff",
+    border: "none",
+    cursor: "pointer",
+    fontSize: "14px",
+    fontWeight: "600",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+  }
 };

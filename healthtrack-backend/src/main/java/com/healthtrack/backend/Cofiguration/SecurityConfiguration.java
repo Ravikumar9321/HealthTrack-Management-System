@@ -40,7 +40,7 @@ public class SecurityConfiguration {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		return http.cors().and().csrf(AbstractHttpConfigurer::disable)
 				.authorizeHttpRequests(
-						auth -> auth.requestMatchers("/api/auth/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+						auth -> auth.requestMatchers("/api/auth/**", "/swagger-ui/**", "/v3/api-docs/**","/api/ai/**").permitAll()
 
 								.requestMatchers(HttpMethod.POST, "/api/billing/appointment/*").hasRole("ADMIN")
 								.requestMatchers(HttpMethod.GET, "/api/billing/*").hasRole("ADMIN")
