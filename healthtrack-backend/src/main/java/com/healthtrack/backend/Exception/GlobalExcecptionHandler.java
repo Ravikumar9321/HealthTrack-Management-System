@@ -46,8 +46,7 @@ public class GlobalExcecptionHandler extends ResponseEntityExceptionHandler {
 	
 	@ExceptionHandler(DataIntegrityViolationException.class)
 	public ResponseEntity<ResponseStructure<String>> handleDataIntegrityViolation(DataIntegrityViolationException exception) {
-	    return handleErrorResponse(HttpStatus.CONFLICT, 
-	            "Duplicate entry or constraint violation: " + exception.getMessage(), null);
+	    return handleErrorResponse(HttpStatus.CONFLICT,exception.getMessage(), null);
 	}
 
 	
